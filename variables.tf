@@ -68,6 +68,10 @@ Optional:
         - enabled (required)
     - snapshot_options (block):
         - automated_snapshot_start_hour (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_options (block):
         - security_group_ids (optional)
         - subnet_ids (optional)
@@ -153,6 +157,11 @@ EOT
     }))
     snapshot_options = optional(object({
       automated_snapshot_start_hour = number
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     vpc_options = optional(object({
       security_group_ids = optional(set(string))
